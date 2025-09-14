@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binge Watching Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .quiz-content {
+            padding: 30px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s ease;
+        }
+
+        .question-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e1e5f2;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #667eea;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5f2;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .results {
+            display: none;
+            padding: 30px;
+            background: #f0f8ff;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .results h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .vocab-tip {
+            background: #e8f4fd;
+            border: 1px solid #b8e6ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #0066cc;
+        }
+
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .quiz-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📺 Binge Watching Survey</h1>
+            <p>Tell us about your TV watching habits!</p>
+        </div>
+
+        <form id="binge-quiz" class="quiz-content">
+            <!-- Question 1 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">📱</span>1. How often do you binge-watch TV shows?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="frequency" value="daily">
+                        Every day
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="frequency" value="weekly">
+                        Once or twice a week
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="frequency" value="monthly">
+                        Once a month
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="frequency" value="rarely">
+                        Very rarely / Never
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">⏰</span>2. When you binge-watch, how many episodes do you usually watch?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="episodes" value="2-3">
+                        2-3 episodes
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="episodes" value="4-6">
+                        4-6 episodes
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="episodes" value="whole-season">
+                        A whole season in one day
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="episodes" value="just-one">
+                        Just one episode
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">🎭</span>3. What types of shows do you prefer to binge-watch? (You can choose more than one)
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="checkbox" name="genres" value="drama">
+                        Drama series
+                    </label>
+                    <label class="option">
+                        <input type="checkbox" name="genres" value="comedy">
+                        Comedy shows
+                    </label>
+                    <label class="option">
+                        <input type="checkbox" name="genres" value="action">
+                        Action/Adventure
+                    </label>
+                    <label class="option">
+                        <input type="checkbox" name="genres" value="documentary">
+                        Documentaries
+                    </label>
+                    <label class="option">
+                        <input type="checkbox" name="genres" value="reality">
+                        Reality TV
+                    </label>
+                    <label class="option">
+                        <input type="checkbox" name="genres" value="anime">
+                        Anime
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">📺</span>4. Which streaming platform do you use most often?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="platform" value="netflix">
+                        Netflix
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="platform" value="amazon">
+                        Amazon Prime Video
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="platform" value="disney">
+                        Disney+
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="platform" value="youtube">
+                        YouTube
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="platform" value="other">
+                        Other platform
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">😴</span>5. What time of day do you usually binge-watch?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="time" value="morning">
+                        In the morning
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="time" value="afternoon">
+                        In the afternoon
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="time" value="evening">
+                        In the evening
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="time" value="night">
+                        Late at night
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">🎯</span>6. Do you think binge-watching is a good or bad habit?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="opinion" value="very-good">
+                        Very good - I love it!
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="opinion" value="okay">
+                        It's okay - depends on the situation
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="opinion" value="bad">
+                        Bad - it's a waste of time
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="opinion" value="unsure">
+                        I'm not sure
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">📝</span>7. Write the name of your favorite TV show to binge-watch:
+                </div>
+                <input type="text" name="favorite-show" class="text-input" placeholder="Write your answer here...">
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-block">
+                <div class="question">
+                    <span class="emoji">💭</span>8. Complete this sentence: "When I binge-watch, I usually..."
+                </div>
+                <input type="text" name="habits" class="text-input" placeholder="eat snacks, sit on my sofa, call my friends...">
+                <div class="vocab-tip">
+                    <strong>Vocabulary help:</strong> eat snacks, drink soda, lie on the sofa, wear comfortable clothes, turn off my phone, stay in my pajamas, order food...
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">📊 See My Results!</button>
+        </form>
+
+        <div id="results" class="results">
+            <h3>📋 Your Binge-Watching Profile</h3>
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('binge-quiz').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const results = [];
+            
+            // Process frequency
+            const frequency = formData.get('frequency');
+            if (frequency) {
+                const frequencyText = {
+                    'daily': 'You are a daily binge-watcher! 📺',
+                    'weekly': 'You binge-watch regularly (weekly) 👍',
+                    'monthly': 'You are an occasional binge-watcher 😊',
+                    'rarely': 'You rarely binge-watch shows 🤔'
+                };
+                results.push(frequencyText[frequency]);
+            }
+            
+            // Process episodes
+            const episodes = formData.get('episodes');
+            if (episodes) {
+                const episodeText = {
+                    '2-3': 'You watch 2-3 episodes at a time - that\'s moderate! ⚖️',
+                    '4-6': 'You watch 4-6 episodes - you\'re a serious binge-watcher! 🍿',
+                    'whole-season': 'Wow! You can watch a whole season in one day! 🏆',
+                    'just-one': 'You prefer to watch just one episode at a time 🎯'
+                };
+                results.push(episodeText[episodes]);
+            }
+            
+            // Process genres
+            const genres = formData.getAll('genres');
+            if (genres.length > 0) {
+                const genreText = {
+                    'drama': 'Drama',
+                    'comedy': 'Comedy',
+                    'action': 'Action/Adventure',
+                    'documentary': 'Documentaries',
+                    'reality': 'Reality TV',
+                    'anime': 'Anime'
+                };
+                const selectedGenres = genres.map(g => genreText[g]).join(', ');
+                results.push(`Your favorite genres: ${selectedGenres} 🎭`);
+            }
+            
+            // Process platform
+            const platform = formData.get('platform');
+            if (platform) {
+                const platformText = {
+                    'netflix': 'Netflix is your go-to platform! 🔴',
+                    'amazon': 'You prefer Amazon Prime Video 📦',
+                    'disney': 'Disney+ is your favorite! 🏰',
+                    'youtube': 'You love watching on YouTube 📱',
+                    'other': 'You use other streaming platforms 💻'
+                };
+                results.push(platformText[platform]);
+            }
+            
+            // Process time
+            const time = formData.get('time');
+            if (time) {
+                const timeText = {
+                    'morning': 'You\'re a morning binge-watcher! ☀️',
+                    'afternoon': 'Afternoon is your binge-watching time! 🌤️',
+                    'evening': 'Evening is perfect for your shows! 🌅',
+                    'night': 'You\'re a night owl binge-watcher! 🌙'
+                };
+                results.push(timeText[time]);
+            }
+            
+            // Process opinion
+            const opinion = formData.get('opinion');
+            if (opinion) {
+                const opinionText = {
+                    'very-good': 'You think binge-watching is great! 😍',
+                    'okay': 'You have a balanced view on binge-watching 👍',
+                    'bad': 'You think binge-watching is not good ⚠️',
+                    'unsure': 'You\'re not sure about binge-watching 🤷‍♂️'
+                };
+                results.push(opinionText[opinion]);
+            }
+            
+            // Process favorite show
+            const favoriteShow = formData.get('favorite-show');
+            if (favoriteShow) {
+                results.push(`Your favorite show to binge: "${favoriteShow}" ⭐`);
+            }
+            
+            // Process habits
+            const habits = formData.get('habits');
+            if (habits) {
+                results.push(`When you binge-watch, you usually: "${habits}" 🛋️`);
+            }
+            
+            // Display results
+            const resultsContent = document.getElementById('results-content');
+            resultsContent.innerHTML = results.map(result => 
+                `<div class="result-item">${result}</div>`
+            ).join('');
+            
+            // Show results section
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+    </script>
+</body>
+</html>
